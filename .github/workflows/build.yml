@@ -1,0 +1,38 @@
+name: Construire le bot Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler le moteur
+        working-directory: moteur
+        run: cargo build --release
+      - name: Verifier que le moteur repond
+        shell: pwsh
+        run: |
+          $out = "uci`nisready`nposition startpos`ngo movetime 500`nquit`n" | ./moteur/target/release/moteur.exe
+          $out
+          if (-not ($out -match "uciok") -or -not ($out -match "bestmove")) { exit 1 }
+      - name: Emballer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory apprenti-bot | Out-Null
+          Copy-Item moteur/target/release/moteur.exe apprenti-bot/
+          Copy-Item bot/* apprenti-bot/
+          Compress-Archive -Path apprenti-bot -DestinationPath apprenti-bot-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apprenti-bot-windows
+          path: apprenti-bot-windows.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Apprenti bot (Windows)
+          files: apprenti-bot-windows.zip
+          make_latest: true
