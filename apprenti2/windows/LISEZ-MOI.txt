@@ -1,0 +1,22 @@
+﻿APPRENTI 2
+==========
+1 593 640 paramètres (Apprenti 1 en avait 816). Tout a été appris en jouant contre lui-même.
+
+LE FAIRE PROGRESSER LA NUIT
+  Double-clic sur ENTRAINEMENT_DE_NUIT.bat, PC branché, fenêtre ouverte.
+  Il joue, apprend, puis se bat contre sa version précédente : 400 parties.
+  Il ne garde la nouvelle que si elle marque au moins 52 %.
+  Le résultat est écrit dans cerveau\journal.txt.
+  La première nuit commence par constituer un stock de 8 millions de positions.
+
+JOUER AVEC
+  C'est un moteur UCI : il s'ajoute dans une interface d'échecs (Arena, Cute Chess, En Croissant...).
+  PC Snapdragon : apprenti2-snapdragon.exe. Autres PC (2014 et après) : apprenti2-pc.exe.
+  Réglages :
+    Audace   0 à 100 (70 par défaut)
+    Variete  0 à 50  (varie les ouvertures)
+    Threads  nombre de coeurs
+    Reseau   chemin complet vers cerveau\meilleur.net, pour utiliser ce qu'il a appris la nuit
+
+RÈGLE
+  À utiliser contre quelqu'un qui sait qu'il joue une IA. Jamais comme aide sur chess.com.
